@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pre-commit hook: block committing .env files or Telegram Bot tokens
+
+if git diff --cached --name-only | grep -E '(^|/)\.env(\.local)?$' >/dev/null; then
+  echo "ERROR: Refusing to commit .env file with secrets!"
+  exit 1
+fi
+
+if git diff --cached -U0 | grep -E '^\+.*[0-9]{8,10}:[A-Za-z0-9_-]{35}' >/dev/null; then
+  echo "ERROR: Possible Telegram Bot Token detected in staged changes!"
+  exit 1
+fi
+
+exit 0
