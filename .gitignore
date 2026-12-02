@@ -1,0 +1,29 @@
+# Environment & Secrets (NEVER push .env)
+.env
+.env.local
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Runtime storage (screenshots & session logs)
+storage/
+
+# Unrelated / temporary local scripts & folders
+bat.py
+temp_opencode/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
